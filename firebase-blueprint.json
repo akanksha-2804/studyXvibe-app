@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, username, optional avatar data URL, theme preference, education level configuration, learning streaks, XP, and preferences (non-PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]+$" },
+        "photoUrl": { "type": "string", "maxLength": 50000 },
+        "themeMode": { "type": "string", "enum": ["light", "dark"] },
+        "friendCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "educationCategory": { "type": "string", "enum": ["school", "higher", "other"] },
+        "educationStage": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "streamOrCourse": { "type": "string", "maxLength": 120 },
+        "boardOrSemester": { "type": "string", "maxLength": 80 },
+        "subjects": { "type": "array", "description": "Up to 12 optional selected subjects or skill goals" },
+        "interests": { "type": "array", "description": "Up to 12 learning interests" },
+        "xp": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "dailyGoalMinutes": { "type": "number" },
+        "dailyProgressMinutes": { "type": "number" },
+        "completedTopics": { "type": "number" },
+        "sessionsJoined": { "type": "number" },
+        "badges": { "type": "array", "description": "Up to 24 earned badge IDs" },
+        "isMinorSafeMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "friendCode", "educationCategory", "educationStage", "xp", "streakDays", "dailyGoalMinutes", "dailyProgressMinutes", "completedTopics", "sessionsJoined", "isMinorSafeMode", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document containing user email and private account settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "acceptedTerms": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "acceptedTerms", "updatedAt"]
+    },
+    "FriendDirectoryEntry": {
+      "title": "FriendDirectoryEntry",
+      "description": "Exact-code lookup entry for finding study friends without exposing email or full user lists.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "friendCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "educationStage": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 50000 },
+        "isMinorSafeMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "friendCode", "displayName", "educationStage", "isMinorSafeMode", "updatedAt"]
+    },
+    "UserLookupEntry": {
+      "title": "UserLookupEntry",
+      "description": "Privacy-safe exact lookup document keyed by username or SHA-256 email hash with zero email PII stored.",
+      "type": "object",
+      "properties": {
+        "lookupId": { "type": "string", "minLength": 5, "maxLength": 80, "pattern": "^[a-z0-9_]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]+$" },
+        "friendCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "educationStage": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 50000 },
+        "isMinorSafeMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lookupId", "uid", "username", "friendCode", "displayName", "educationStage", "isMinorSafeMode", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Controlled friend invitation between two studyXvibe learners.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "fromUsername": { "type": "string", "maxLength": 24 },
+        "fromPhotoUrl": { "type": "string", "maxLength": 50000 },
+        "fromCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "toUsername": { "type": "string", "maxLength": 24 },
+        "toPhotoUrl": { "type": "string", "maxLength": 50000 },
+        "toCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fromUid", "fromName", "fromCode", "toUid", "toName", "toCode", "status", "createdAt", "updatedAt"]
+    },
+    "LibraryItem": {
+      "title": "LibraryItem",
+      "description": "Saved study notes, uploaded material summaries, flashcards, quizzes, viva sets, and session recaps.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["notes", "upload", "flashcards", "quiz", "viva", "recap", "shared"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "educationStage": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "contentMarkdown": { "type": "string", "maxLength": 60000 },
+        "isFavorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "itemType", "title", "subject", "contentMarkdown", "isFavorite", "createdAt", "updatedAt"]
+    },
+    "VibeChallenge": {
+      "title": "VibeChallenge",
+      "description": "Friend-versus-friend or solo subject challenge record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "opponentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opponentName": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "creatorScore": { "type": "number" },
+        "opponentScore": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "creatorId", "creatorName", "subject", "topic", "creatorScore", "totalQuestions", "status", "createdAt", "updatedAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Private collaborative Vibe Together room metadata and authorization.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "durationMinutes": { "type": "number" },
+        "isPrivate": { "type": "boolean" },
+        "allowedUids": { "type": "array", "description": "Bounded list of up to 16 authorized participant UIDs" },
+        "status": { "type": "string", "enum": ["active", "ended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomCode", "ownerId", "ownerName", "title", "subject", "durationMinutes", "isPrivate", "allowedUids", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-scoped learner profile, education preferences, theme, and progress."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII subcollection storing email and private consent flags."
+    },
+    "/friendDirectory/{friendCode}": {
+      "schema": { "$ref": "#/entities/FriendDirectoryEntry" },
+      "description": "Exact-code friend directory allowing single-document get lookups without user scraping."
+    },
+    "/userLookups/{lookupId}": {
+      "schema": { "$ref": "#/entities/UserLookupEntry" },
+      "description": "Privacy-safe exact lookup by username or SHA-256 email hash without storing email PII or allowing list queries."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Controlled friend invitations visible only to sender and recipient."
+    },
+    "/libraryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/LibraryItem" },
+      "description": "Personal library of notes, quizzes, flashcards, viva sets, and session recaps."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/VibeChallenge" },
+      "description": "Subject and friend-vs-friend challenges."
+    },
+    "/studyRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/StudyRoom" },
+      "description": "Private Vibe Together collaborative study rooms."
+    }
+  }
+}

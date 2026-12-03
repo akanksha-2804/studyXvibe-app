@@ -1,0 +1,6 @@
+{
+  "name": "studyXvibe",
+  "description": "Study smarter. Learn together. Enjoy the vibe. An AI-powered interactive learning companion and collaborative virtual study platform.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
