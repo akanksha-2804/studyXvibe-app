@@ -473,8 +473,8 @@ export const VibeTogetherView: React.FC<VibeTogetherViewProps> = ({
         wsRef.current.close();
       }
 
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const ws = new WebSocket(`${proto}//${window.location.host}/ws/rooms`);
+      // Connect directly to the Render backend (not the Vercel frontend host).
+      const ws = new WebSocket('wss://studyxvibe-app.onrender.com/ws/rooms');
       wsRef.current = ws;
 
       ws.onopen = () => {
